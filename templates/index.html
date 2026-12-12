@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto de libros</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+    <div class="contenedor">
+
+        <header class="cabecera">
+            <h1>PROYECTO DE LIBROS</h1>
+            <!-- este mensaje lo actualiza javascript -->
+            <p id="mensaje" role="status" aria-live="polite">Cargando libros...</p>
+        </header>
+
+        <main class="rejilla">
+
+            <!-- SLOT 1: gestor de bloques -->
+            <div class="columna">
+                <section class="panel">
+                    <h2>1. Descargar libros</h2>
+                    <form id="form-descargar" class="formulario">
+                        <label for="cantidad-libros">Cantidad de libros</label>
+                        <input id="cantidad-libros" type="number" min="1" max="100" step="1" value="3" required>
+                        <button id="btn-descargar" type="submit" disabled>Descargar libros</button>
+                    </form>
+                </section>
+
+                <section class="panel">
+                    <h2>2. Calcular similitudes</h2>
+                    <p class="ayuda">Descarga al menos dos libros y calcula antes de consultar palabras o recomendaciones.</p>
+                    <button id="btn-calcular" type="button" disabled>Calcular matriz</button>
+                </section>
+
+                <section class="panel">
+                    <h2>Bloques guardados</h2>
+                    <ul id="lista-libros" class="visor visor-bloques"></ul>
+                </section>
+            </div>
+
+            <!-- SLOT 2: palabras representativas -->
+            <section class="panel">
+                <h2>3. Palabras representativas</h2>
+                <form id="form-palabras" class="formulario">
+                    <label for="libro-palabras">Libro</label>
+                    <select id="libro-palabras" required disabled></select>
+                    <label for="cantidad-palabras">Cantidad de palabras</label>
+                    <input id="cantidad-palabras" type="number" min="1" step="1" value="5" required>
+                    <button id="btn-palabras" type="submit" disabled>Mostrar palabras</button>
+                </form>
+                <ol id="lista-palabras" class="visor visor-palabras"></ol>
+            </section>
+
+            <!-- SLOT 3: recomendaciones -->
+            <section class="panel">
+                <h2>4. Recomendaciones</h2>
+                <form id="form-recomendar" class="formulario">
+                    <label for="libro-recomendar">Libro que te gusta</label>
+                    <select id="libro-recomendar" required disabled></select>
+                    <label for="cantidad-recomendaciones">Cantidad de recomendaciones</label>
+                    <input id="cantidad-recomendaciones" type="number" min="1" step="1" value="1" required>
+                    <button id="btn-recomendar" type="submit" disabled>Recomendar libros</button>
+                </form>
+                <ol id="lista-recomendaciones" class="visor visor-recomendaciones"></ol>
+            </section>
+
+        </main>
+    </div>
+</body>
+</html>

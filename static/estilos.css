@@ -1,0 +1,515 @@
+/* ==========================================================
+   PROYECTO DE LIBROS // MEMORY CARD MANAGER
+   Estetica BIOS de PS1 / Saturn. CSS puro, sin esquinas redondeadas.
+   ========================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    border-radius: 0;
+}
+
+:root {
+    --fondo: #131D47;
+    --panel: #1D2B64;
+    --pantalla: #0C122E;
+    --bloque: #162252;
+    --gris: #C4C7D4;
+    --gris-apagado: #8A8DA0;
+    --tinta: #10152B;
+    --amarillo: #F7D51D;
+    --verde: #3DFF6E;
+    --cian: #4DEEEA;
+    --rojo: #A81C24;
+    --texto: #E6EBFF;
+    --texto-suave: #B3BEEF;
+    --linea: #2C3F8F;
+    --bisel-claro: #647ED4;
+    --bisel-oscuro: #090E26;
+    --sombra: #070B1E;
+    --fuente-pixel: 'Silkscreen', 'Courier New', monospace;
+    --fuente-texto: 'IBM Plex Mono', 'Courier New', monospace;
+}
+
+html {
+    background-color: var(--fondo);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--texto);
+    font-family: var(--fuente-texto);
+    font-size: 14px;
+    line-height: 1.5;
+    background-color: var(--fondo);
+    background-image:
+        linear-gradient(rgba(77, 238, 234, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(77, 238, 234, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: -1px -1px;
+}
+
+/* ---------- Contenedor ---------- */
+
+.contenedor {
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+/* ---------- Cabecera ---------- */
+
+.cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 18px;
+    padding: 10px 14px;
+    background: var(--panel);
+    border: 2px solid;
+    border-color: var(--bisel-claro) var(--bisel-oscuro) var(--bisel-oscuro) var(--bisel-claro);
+    box-shadow: 4px 4px 0 var(--sombra);
+}
+
+.cabecera h1 {
+    flex: 1 1 380px;
+    min-width: 0;
+    margin: 0;
+    font-family: var(--fuente-pixel);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 1px;
+    color: var(--amarillo);
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Barra de estado (#mensaje) ---------- */
+
+#mensaje {
+    position: relative;
+    flex: 1 1 380px;
+    min-width: 0;
+    margin: 0;
+    padding: 8px 12px 8px 34px;
+    background: var(--pantalla);
+    border: 2px solid var(--cian);
+    color: var(--verde);
+    font-family: var(--fuente-texto);
+    font-size: 13px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+#mensaje::before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    margin-top: -5px;
+    background: var(--verde);
+    animation: blink 1s steps(1, end) infinite;
+}
+
+#mensaje.error {
+    background: var(--rojo);
+    border-color: var(--amarillo);
+    color: var(--amarillo);
+}
+
+#mensaje.error::before {
+    background: var(--amarillo);
+}
+
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+/* ---------- Rejilla ---------- */
+
+.rejilla {
+    display: grid;
+    grid-template-columns: 330px minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.rejilla > * {
+    min-width: 0;
+}
+
+.columna {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+/* ---------- Paneles (ventanas) ---------- */
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+    padding: 0 14px 14px;
+    background: var(--panel);
+    border: 2px solid;
+    border-color: var(--bisel-claro) var(--bisel-oscuro) var(--bisel-oscuro) var(--bisel-claro);
+    box-shadow: 4px 4px 0 var(--sombra);
+}
+
+.panel h2 {
+    margin: 0 -14px;
+    padding: 7px 14px;
+    background: var(--bisel-oscuro);
+    border-bottom: 2px solid var(--amarillo);
+    color: var(--amarillo);
+    font-family: var(--fuente-pixel);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+.ayuda {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+/* ---------- Formularios ---------- */
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+label {
+    color: var(--cian);
+    font-family: var(--fuente-pixel);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.formulario label:not(:first-of-type) {
+    margin-top: 4px;
+}
+
+/* ---------- Inputs y selects ---------- */
+
+input,
+select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 8px 10px;
+    background: var(--gris);
+    color: var(--tinta);
+    border: 2px solid;
+    border-color: #5A5E70 #FFFFFF #FFFFFF #5A5E70;
+    font-family: var(--fuente-texto);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+select {
+    padding-right: 34px;
+    appearance: none;
+    -webkit-appearance: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h12L6 8z' fill='%2310152B'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 12px 8px;
+}
+
+select option {
+    background: var(--gris);
+    color: var(--tinta);
+}
+
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--amarillo);
+    outline-offset: 2px;
+    background-color: #FFF6B8;
+}
+
+/* ---------- Botones ---------- */
+
+button {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 10px 12px;
+    background: var(--gris);
+    color: var(--tinta);
+    border: 2px solid;
+    border-color: #FFFFFF #5A5E70 #5A5E70 #FFFFFF;
+    box-shadow: 4px 4px 0 var(--sombra);
+    font-family: var(--fuente-pixel);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.formulario button {
+    margin-top: 6px;
+}
+
+button:hover:not(:disabled) {
+    background: var(--amarillo);
+}
+
+button:focus-visible {
+    outline: 2px dashed var(--amarillo);
+    outline-offset: 3px;
+}
+
+button:active:not(:disabled) {
+    border-color: #5A5E70 #FFFFFF #FFFFFF #5A5E70;
+    box-shadow: 0 0 0 var(--sombra);
+    transform: translate(2px, 2px);
+}
+
+/* Apagado / hundido */
+button:disabled,
+input:disabled,
+select:disabled {
+    background-color: var(--gris-apagado);
+    color: #4A4E63;
+    cursor: not-allowed;
+}
+
+button:disabled {
+    border-color: #5A5E70 #B3B6C6 #B3B6C6 #5A5E70;
+    box-shadow: none;
+    transform: translate(2px, 2px);
+}
+
+input:disabled,
+select:disabled {
+    border-color: #4A4E63 #B3B6C6 #B3B6C6 #4A4E63;
+}
+
+select:disabled {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h12L6 8z' fill='%234A4E63'/%3E%3C/svg%3E");
+}
+
+/* ---------- Visores (listas) ---------- */
+
+.visor {
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: var(--pantalla);
+    border: 2px solid;
+    border-color: var(--bisel-oscuro) var(--bisel-claro) var(--bisel-claro) var(--bisel-oscuro);
+    font-family: var(--fuente-texto);
+    font-size: 13px;
+    min-width: 0;
+    overflow-y: auto;
+    scrollbar-color: var(--amarillo) var(--bisel-oscuro);
+    scrollbar-width: thin;
+}
+
+.visor::-webkit-scrollbar {
+    width: 12px;
+}
+
+.visor::-webkit-scrollbar-track {
+    background: var(--bisel-oscuro);
+}
+
+.visor::-webkit-scrollbar-thumb {
+    background: var(--amarillo);
+    border: 2px solid var(--bisel-oscuro);
+}
+
+.visor li {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Mensaje de visor vacio (solo CSS) */
+.visor:empty::before {
+    display: block;
+    padding: 18px 8px;
+    color: #5C6FB8;
+    font-family: var(--fuente-pixel);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+/* ---------- Slot 1: lista de bloques guardados ---------- */
+
+.visor-bloques {
+    max-height: 430px;
+    counter-reset: bloque;
+}
+
+.visor-bloques:empty::before {
+    content: "SLOT VACIO // SIN BLOQUES";
+}
+
+.visor-bloques li {
+    counter-increment: bloque;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+    padding: 8px 10px;
+    background: var(--bloque);
+    border: 2px solid;
+    border-color: var(--bisel-claro) var(--bisel-oscuro) var(--bisel-oscuro) var(--bisel-claro);
+    color: var(--texto);
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.visor-bloques li:last-child {
+    margin-bottom: 0;
+}
+
+.visor-bloques li::before {
+    content: "BLK-" counter(bloque, decimal-leading-zero);
+    flex: none;
+    color: var(--amarillo);
+    font-family: var(--fuente-pixel);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.visor-bloques li:hover {
+    border-color: var(--amarillo);
+}
+
+/* ---------- Slots 2 y 3: tablas de resultados ---------- */
+
+.visor-palabras,
+.visor-recomendaciones {
+    min-height: 220px;
+    max-height: 430px;
+}
+
+.visor-palabras {
+    counter-reset: palabra;
+}
+
+.visor-recomendaciones {
+    counter-reset: recomendacion;
+}
+
+.visor-palabras:empty::before {
+    content: "-- SIN DATOS --";
+}
+
+.visor-recomendaciones:empty::before {
+    content: "-- SIN RESULTADOS --";
+}
+
+.visor-palabras li,
+.visor-recomendaciones li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 8px 6px;
+    border-bottom: 1px dashed var(--linea);
+    color: var(--verde);
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.visor-palabras li:last-child,
+.visor-recomendaciones li:last-child {
+    border-bottom: 0;
+}
+
+.visor-palabras li {
+    counter-increment: palabra;
+}
+
+.visor-recomendaciones li {
+    counter-increment: recomendacion;
+}
+
+.visor-palabras li::before,
+.visor-recomendaciones li::before {
+    flex: none;
+    min-width: 2.2em;
+    color: var(--amarillo);
+    font-family: var(--fuente-pixel);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.visor-palabras li::before {
+    content: counter(palabra, decimal-leading-zero);
+}
+
+.visor-recomendaciones li::before {
+    content: counter(recomendacion, decimal-leading-zero);
+}
+
+.visor-palabras li:hover,
+.visor-recomendaciones li:hover {
+    background: var(--bloque);
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 1024px) {
+    .rejilla {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .visor-palabras,
+    .visor-recomendaciones {
+        min-height: 160px;
+    }
+}
+
+@media (max-width: 520px) {
+    .contenedor {
+        padding: 10px;
+    }
+
+    .cabecera h1 {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #mensaje::before {
+        animation: none;
+    }
+
+    button:active:not(:disabled) {
+        transform: none;
+    }
+}
